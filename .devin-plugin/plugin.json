@@ -1,0 +1,8 @@
+{
+  "name": "swe-harness",
+  "version": "0.1.0",
+  "description": "Passive Python contract evidence and opt-in audit skills for SWE-2.1 Max.",
+  "platforms": [
+    "local"
+  ]
+}

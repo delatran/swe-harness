@@ -1,0 +1,14 @@
+{
+  "PostToolUse": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/enforcement_hooks.py\"", "timeout": 60}]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/enforcement_hooks.py\"", "timeout": 60}]
+    }
+  ]
+}

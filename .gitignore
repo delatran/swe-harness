@@ -1,0 +1,21 @@
+# Python bytecode, test caches, and coverage output
+__pycache__/
+*.py[co]
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Local virtual environments
+.venv/
+venv/
+
+# OS and shell noise
+.DS_Store
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+nul

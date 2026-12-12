@@ -1,0 +1,20 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/enforcement_hooks.py\"", "timeout": 60}]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/enforcement_hooks.py\"", "timeout": 60}]
+    }
+  ],
+  "PostCompaction": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/enforcement_hooks.py\"", "timeout": 60}]
+    }
+  ]
+}

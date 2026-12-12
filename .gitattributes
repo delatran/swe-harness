@@ -1,0 +1,5 @@
+# Preserve exact bytes on every OS. The scanner and tests are byte-oriented,
+# include CRLF-sensitive evidence, and the checked-in tree contains both LF and
+# CRLF text files. `-text` disables only EOL conversion; unlike `binary`,
+# it leaves diff and merge behavior available.
+* -text

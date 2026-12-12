@@ -1,0 +1,26 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/memory_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/memory_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "^(exec|edit|write|apply_patch)$",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/memory_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "PostCompaction": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/memory_hooks.py\"", "timeout": 20}]
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software or its measurement results, please cite it as below."
+title: "SWE Harness: deterministic contract evidence and correction-aware constraint memory"
+authors:
+  - name: "delatran"
+type: software
+version: "0.1.0"
+date-released: "2026-12-12"
+repository-code: "https://github.com/delatran/swe-harness"
+license: AGPL-3.0-only
+keywords:
+  - agent-memory
+  - context-compaction
+  - constraint-retention
+  - llm-evaluation
+  - coding-agents

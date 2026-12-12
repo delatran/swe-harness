@@ -1,0 +1,7 @@
+{
+  "devin.acp.agentPreferences": {
+    "devin-cli": {
+      "model": "swe-2-1-max"
+    }
+  }
+}

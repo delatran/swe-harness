@@ -1,0 +1,26 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [
+        {"type": "command", "command": "python -I -X utf8 -B -c \"import os, runpy; runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'], 'hooks', 'enforcement_hooks.py'), run_name='__main__')\"", "timeout": 60}
+      ]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [
+        {"type": "command", "command": "python -I -X utf8 -B -c \"import os, runpy; runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'], 'hooks', 'enforcement_hooks.py'), run_name='__main__')\"", "timeout": 60}
+      ]
+    }
+  ],
+  "PostCompaction": [
+    {
+      "matcher": "",
+      "hooks": [
+        {"type": "command", "command": "python -I -X utf8 -B -c \"import os, runpy; runpy.run_path(os.path.join(os.environ['PLUGIN_ROOT'], 'hooks', 'enforcement_hooks.py'), run_name='__main__')\"", "timeout": 60}
+      ]
+    }
+  ]
+}

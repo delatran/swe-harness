@@ -1,0 +1,32 @@
+{
+  "SessionStart": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/ledger_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "UserPromptSubmit": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/ledger_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "PostToolUse": [
+    {
+      "matcher": "^(exec|edit|write|apply_patch|read|view)$",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/ledger_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "PostCompaction": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/ledger_hooks.py\"", "timeout": 20}]
+    }
+  ],
+  "Stop": [
+    {
+      "matcher": "",
+      "hooks": [{"type": "command", "command": "python -X utf8 -B \"__HOOK_DIR__/ledger_hooks.py\"", "timeout": 20}]
+    }
+  ]
+}
