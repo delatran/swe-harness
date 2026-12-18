@@ -1,0 +1,10 @@
+# Files that decide what passes, and the paths where a bug fails open.
+/.github/                    @delatran
+/.claude/                    @delatran
+/scripts/check.sh            @delatran
+/REVIEW.md                   @delatran
+/CLAUDE.md                   @delatran
+/.gitattributes              @delatran
+/tests/                      @delatran
+/hooks/enforcement_hooks.py  @delatran
+/scanner/                    @delatran
