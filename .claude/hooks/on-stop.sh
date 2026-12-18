@@ -6,14 +6,20 @@
 # Local sessions skip the check: hooks run outside the sandbox, so local test runs could reach the whole machine.
 [ "${CLAUDE_CODE_REMOTE:-}" = "true" ] || exit 0
 
-if [ -z "${CLAUDE_PROJECT_DIR:-}" ] || ! cd "$CLAUDE_PROJECT_DIR"; then
+# Silence cd's own "No such file or directory": with it on stderr and stdout empty,
+# Claude Code reads the hook as a missing script and lets Claude stop.
+if [ -z "${CLAUDE_PROJECT_DIR:-}" ] || ! cd "$CLAUDE_PROJECT_DIR" 2>/dev/null; then
   echo "on-stop.sh: cannot enter CLAUDE_PROJECT_DIR='${CLAUDE_PROJECT_DIR:-}'" >&2
+  echo "Checks failed"
   exit 2
 fi
 
-# Per-project state files so two sessions on one machine don't share a retry counter.
+# State files are keyed by checkout and session, so a counter left by an interrupted
+# session can't use up the next session's retries.
+input=$(cat)
+session_id=$(printf '%s' "$input" | sed -n 's/.*"session_id"[[:space:]]*:[[:space:]]*"\([^"]*\)".*/\1/p' | head -n 1)
 state_dir="${TMPDIR:-/tmp}"
-key=$(printf '%s' "$CLAUDE_PROJECT_DIR" | cksum | cut -d' ' -f1)
+key=$(printf '%s|%s' "$CLAUDE_PROJECT_DIR" "${session_id:-none}" | cksum | cut -d' ' -f1)
 tries_file="$state_dir/claude-check-tries-$key"
 log_file="$state_dir/claude-check-$key.log"
 max_retries=3
@@ -35,7 +41,7 @@ fi
 {
   echo "scripts/check.sh failed (attempt $tries, $max_retries retries allowed):"
   tail -n 80 "$log_file" | tail -c 8000
-  echo "If a check is wrong or something you need is unreachable, stop and say what blocks you instead of working around it."
+  echo "If a check is wrong or something you need is unreachable, don't work around it. Say what is blocking you; this hook stops blocking after $max_retries retries."
 } >&2
 # Non-empty stdout keeps Claude Code from reading a 'No such file' line in the log as a missing hook script.
 echo "Checks failed"
