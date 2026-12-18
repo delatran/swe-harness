@@ -6,5 +6,7 @@
 /CLAUDE.md                   @delatran
 /.gitattributes              @delatran
 /tests/                      @delatran
-/hooks/enforcement_hooks.py  @delatran
+/hooks/                      @delatran
+/hooks.json                  @delatran
+/config/                     @delatran
 /scanner/                    @delatran
