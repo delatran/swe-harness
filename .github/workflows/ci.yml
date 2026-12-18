@@ -24,7 +24,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install test tools
         run: python -m pip install --no-input pytest==9.2.0 ruff==0.15.17
-      - name: ruff
-        run: python -m ruff check --no-cache --quiet --target-version py311 .
-      - name: pytest
-        run: python -B -m pytest -q --tb=short --no-header -p no:cacheprovider tests
+      - name: ruff + pytest (scripts/check.sh)
+        shell: bash
+        env:
+          PYTHON: python
+        run: bash scripts/check.sh
