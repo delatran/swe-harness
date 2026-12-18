@@ -32,10 +32,23 @@ if ! has_pins "$py"; then
   [ -x .venv/Scripts/python.exe ] && venv_py=.venv/Scripts/python.exe
   if ! has_pins "$venv_py"; then
     echo "== installing $pins into .venv"
-    [ -x "$venv_py" ] || "$py" -m venv .venv || { echo "check.sh: cannot create .venv" >&2; exit 1; }
+    # Ubuntu without python3-venv lacks ensurepip: fall back to a pip-less venv filled by the
+    # interpreter's own pip through --python (pip 22.3+).
+    pip_cmd=()
+    if [ ! -x "$venv_py" ]; then
+      if ! "$py" -m venv .venv 2>/dev/null; then
+        rm -rf .venv
+        "$py" -m venv --without-pip .venv || { echo "check.sh: cannot create .venv" >&2; exit 1; }
+      fi
+    fi
     [ -x .venv/Scripts/python.exe ] && venv_py=.venv/Scripts/python.exe
+    if "$venv_py" -m pip --version >/dev/null 2>&1; then
+      pip_cmd=("$venv_py" -m pip)
+    else
+      pip_cmd=("$py" -m pip --python "$venv_py")
+    fi
     # shellcheck disable=SC2086 # pins is a deliberate word list
-    "$venv_py" -m pip install --no-input --quiet $pins || { echo "check.sh: pip install failed" >&2; exit 1; }
+    "${pip_cmd[@]}" install --no-input --quiet $pins || { echo "check.sh: pip install failed" >&2; exit 1; }
   fi
   py=$venv_py
 fi
