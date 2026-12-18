@@ -24,7 +24,35 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: Install test tools
         run: python -m pip install --no-input pytest==9.2.0 ruff==0.15.17
-      - name: ruff
-        run: python -m ruff check --no-cache --quiet --target-version py311 .
-      - name: pytest
-        run: python -B -m pytest -q --tb=short --no-header -p no:cacheprovider tests
+      - name: ruff + pytest (scripts/check.sh)
+        shell: bash
+        env:
+          PYTHON: python
+        run: bash scripts/check.sh
+
+  eol:
+    # The scanner and fixtures are byte-oriented and the tree mixes LF and CRLF on purpose,
+    # so a line whose only change is its ending is a real change that review would miss.
+    name: line endings unchanged
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Fail on lines that changed only their line ending
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Such a line counts in the plain diff but not with --ignore-cr-at-eol.
+          plain=$(git diff --numstat "$BASE"...HEAD)
+          ignored=$(git diff --numstat --ignore-cr-at-eol "$BASE"...HEAD)
+          if [ "$plain" != "$ignored" ]; then
+            echo "Line endings changed in:"
+            diff <(printf '%s\n' "$plain") <(printf '%s\n' "$ignored") | grep '^<' | cut -f3
+            exit 1
+          fi
+          echo "No line-ending-only changes"
