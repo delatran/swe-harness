@@ -27,9 +27,16 @@ has_pins() {
   "$1" -m pytest --version 2>/dev/null | grep -q 'pytest 9\.2\.0' &&
     "$1" -m ruff --version 2>/dev/null | grep -q 'ruff 0\.15\.17'
 }
+ver() { "$1" -c 'import sys; print("%d.%d" % sys.version_info[:2])' 2>/dev/null; }
 if ! has_pins "$py"; then
   venv_py=.venv/bin/python
   [ -x .venv/Scripts/python.exe ] && venv_py=.venv/Scripts/python.exe
+  # A .venv built by another interpreter would test the wrong Python and still pass.
+  if [ -x "$venv_py" ] && [ "$(ver "$venv_py")" != "$(ver "$py")" ]; then
+    echo "== .venv is Python $(ver "$venv_py"), want $(ver "$py"): rebuilding"
+    rm -rf .venv
+    venv_py=.venv/bin/python
+  fi
   if ! has_pins "$venv_py"; then
     echo "== installing $pins into .venv"
     # Ubuntu without python3-venv lacks ensurepip: fall back to a pip-less venv filled by the
